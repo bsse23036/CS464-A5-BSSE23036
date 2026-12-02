@@ -93,8 +93,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
-  m_LightingSettings: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: 823a2f0fb611d2c47a38ceb47d3820c3, type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 3d168e6e556c4854f8a246e297ab836f, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -357,6 +357,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -413,6 +417,10 @@ PrefabInstance:
     - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
       propertyPath: m_Name
       value: Wall (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -665,6 +673,10 @@ PrefabInstance:
     - target: {fileID: 7501069297165403009, guid: aa1e2ab1dc2dad34db074bcddeb76b09, type: 3}
       propertyPath: m_Name
       value: ThinWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 7501069297165403009, guid: aa1e2ab1dc2dad34db074bcddeb76b09, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8215798624212467970, guid: aa1e2ab1dc2dad34db074bcddeb76b09, type: 3}
       propertyPath: m_LocalScale.x
@@ -3678,6 +3690,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3694,6 +3710,10 @@ PrefabInstance:
     - target: {fileID: 288148031557780313, guid: 8c25ccbf98aa14249aa70ecae697aeab, type: 3}
       propertyPath: m_Name
       value: Land (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 288148031557780313, guid: 8c25ccbf98aa14249aa70ecae697aeab, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2044787661536674097, guid: 8c25ccbf98aa14249aa70ecae697aeab, type: 3}
       propertyPath: m_LocalScale.x
@@ -4529,6 +4549,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ThinWall (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7501069297165403009, guid: aa1e2ab1dc2dad34db074bcddeb76b09, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8215798624212467970, guid: aa1e2ab1dc2dad34db074bcddeb76b09, type: 3}
       propertyPath: m_LocalScale.x
       value: 5.9998717
@@ -4690,6 +4714,10 @@ PrefabInstance:
     - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
       propertyPath: m_Name
       value: Wall (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5195,6 +5223,10 @@ PrefabInstance:
     - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
       propertyPath: m_Name
       value: Wall (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5735,6 +5767,57 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &686580989
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 686580991}
+  - component: {fileID: 686580990}
+  m_Layer: 0
+  m_Name: Light Probe Group
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!220 &686580990
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686580989}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: -1}
+  - {x: 1, y: -1, z: 1}
+  - {x: 1, y: -1, z: -1}
+  - {x: -1, y: 1, z: 1}
+  - {x: -1, y: 1, z: -1}
+  - {x: -1, y: -1, z: 1}
+  - {x: -1, y: -1, z: -1}
+  - {x: 0, y: 0, z: 0}
+  m_Dering: 1
+--- !u!4 &686580991
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686580989}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -220, y: 5.4, z: -52}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &707338160
 Mesh:
   m_ObjectHideFlags: 0
@@ -5969,6 +6052,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5985,6 +6072,10 @@ PrefabInstance:
     - target: {fileID: 288148031557780313, guid: 8c25ccbf98aa14249aa70ecae697aeab, type: 3}
       propertyPath: m_Name
       value: Land (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 288148031557780313, guid: 8c25ccbf98aa14249aa70ecae697aeab, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2044787661536674097, guid: 8c25ccbf98aa14249aa70ecae697aeab, type: 3}
       propertyPath: m_LocalScale.x
@@ -7653,6 +7744,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Doorway
       objectReference: {fileID: 0}
+    - target: {fileID: 1159826735498476658, guid: f321e84ca832bb64c951641619362a4c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2938516989037859927, guid: f321e84ca832bb64c951641619362a4c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4305624447946757624, guid: f321e84ca832bb64c951641619362a4c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 7680176966124453128, guid: f321e84ca832bb64c951641619362a4c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -8830,6 +8933,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8846,6 +8953,10 @@ PrefabInstance:
     - target: {fileID: 7501069297165403009, guid: aa1e2ab1dc2dad34db074bcddeb76b09, type: 3}
       propertyPath: m_Name
       value: ThinWall (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7501069297165403009, guid: aa1e2ab1dc2dad34db074bcddeb76b09, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8215798624212467970, guid: aa1e2ab1dc2dad34db074bcddeb76b09, type: 3}
       propertyPath: m_LocalScale.x
@@ -10817,6 +10928,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11347,6 +11462,10 @@ PrefabInstance:
     - target: {fileID: 199683730562661335, guid: 73e487a5ffba8f045b456b19e138fcdc, type: 3}
       propertyPath: m_Name
       value: JumpPad
+      objectReference: {fileID: 0}
+    - target: {fileID: 199683730562661335, guid: 73e487a5ffba8f045b456b19e138fcdc, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2377934883981104050, guid: 73e487a5ffba8f045b456b19e138fcdc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13535,6 +13654,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Land (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 288148031557780313, guid: 8c25ccbf98aa14249aa70ecae697aeab, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 2044787661536674097, guid: 8c25ccbf98aa14249aa70ecae697aeab, type: 3}
       propertyPath: m_LocalScale.x
       value: 28
@@ -13999,6 +14122,10 @@ PrefabInstance:
     - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
       propertyPath: m_Name
       value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14906,6 +15033,10 @@ PrefabInstance:
     - target: {fileID: 7501069297165403009, guid: aa1e2ab1dc2dad34db074bcddeb76b09, type: 3}
       propertyPath: m_Name
       value: ThinWall (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7501069297165403009, guid: aa1e2ab1dc2dad34db074bcddeb76b09, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8215798624212467970, guid: aa1e2ab1dc2dad34db074bcddeb76b09, type: 3}
       propertyPath: m_LocalScale.x
@@ -15866,6 +15997,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16104,6 +16239,10 @@ PrefabInstance:
     - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
       propertyPath: m_Name
       value: Wall (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16651,6 +16790,10 @@ PrefabInstance:
     - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
       propertyPath: m_Name
       value: Wall (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18023,6 +18166,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 7314421093930045385, guid: ce7744934a57a2c4e89f15fa57b03aa6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18867,3 +19014,4 @@ SceneRoots:
   - {fileID: 1344010119}
   - {fileID: 476116316}
   - {fileID: 141829319}
+  - {fileID: 686580991}
