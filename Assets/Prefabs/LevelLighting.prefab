@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2297734996199590027
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5419969583440633127}
+  - component: {fileID: 3750838662473846910}
+  m_Layer: 0
+  m_Name: LevelLighting
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5419969583440633127
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2297734996199590027}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3750838662473846910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2297734996199590027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aeb776672d688745af73ac85a428e21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelLighting
+  directionalSun: {fileID: 0}
+  looks:
+  - moodName: Menu
+    sunColor: {r: 1, g: 1, b: 1, a: 1}
+    sunIntensity: 0.6
+    sunEulerAngles: {x: 50, y: -30, z: 0}
+    ambientColor: {r: 0.29, g: 0.33, b: 0.41, a: 1}
+    fogColor: {r: 0.29, g: 0.33, b: 0.41, a: 1}
+    fogDensity: 0
+  - moodName: Morning
+    sunColor: {r: 1, g: 0.92, b: 0.8, a: 1}
+    sunIntensity: 1.12
+    sunEulerAngles: {x: 28, y: 35, z: 0}
+    ambientColor: {r: 0.43, g: 0.53, b: 0.66, a: 1}
+    fogColor: {r: 0.62, g: 0.68, b: 0.76, a: 1}
+    fogDensity: 0.002
+  - moodName: Late Afternoon
+    sunColor: {r: 1, g: 0.74, b: 0.45, a: 1}
+    sunIntensity: 0.94
+    sunEulerAngles: {x: 16, y: -45, z: 0}
+    ambientColor: {r: 0.36, g: 0.41, b: 0.54, a: 1}
+    fogColor: {r: 0.76, g: 0.7, b: 0.6, a: 1}
+    fogDensity: 0.005
+  - moodName: Night Fire
+    sunColor: {r: 0.28, g: 0.35, b: 0.48, a: 1}
+    sunIntensity: 0.28
+    sunEulerAngles: {x: 65, y: 120, z: 0}
+    ambientColor: {r: 0.14, g: 0.17, b: 0.27, a: 1}
+    fogColor: {r: 0.05, g: 0.07, b: 0.11, a: 1}
+    fogDensity: 0.011
+  - moodName: Ice Cavern
+    sunColor: {r: 0.73, g: 0.9, b: 1, a: 1}
+    sunIntensity: 0.56
+    sunEulerAngles: {x: 72, y: -15, z: 0}
+    ambientColor: {r: 0.24, g: 0.36, b: 0.48, a: 1}
+    fogColor: {r: 0.09, g: 0.2, b: 0.3, a: 1}
+    fogDensity: 0.02
+  - moodName: The Storm
+    sunColor: {r: 0.78, g: 0.81, b: 0.86, a: 1}
+    sunIntensity: 0.48
+    sunEulerAngles: {x: 42, y: 155, z: 0}
+    ambientColor: {r: 0.33, g: 0.38, b: 0.44, a: 1}
+    fogColor: {r: 0.22, g: 0.25, b: 0.29, a: 1}
+    fogDensity: 0.029

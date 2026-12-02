@@ -1,48 +1,50 @@
-# CS464 Assignment 04 - Mustafa Fawwaz - BSSE23036
-
-**Video Link:** https://drive.google.com/file/d/1DGmvoAFLUfPgZ7F4WRnxVEEqLKfVXA13/view?usp=sharing
-
+# CS464 Assignment 05 · [Your name] · [Roll no]
+**Video (90–180 s):** [YouTube (unlisted) or Google Drive link]
 <p>
-<img src="Docs/HUD_16x9.png" width="320" alt="The HUD at 16:9">
-<img src="Docs/HUD_4x3.png" width="240" alt="The HUD at 4:3">
-<img src="Docs/HUD_16x9_Grayscale.png" width="320" alt="The HUD at 16:9 in grayscale">
-<img src="Docs/HUD_4x3_Grayscale.png" width="240" alt="The HUD at 4:3 in grayscale">
+<img src="Docs/level-1.png" width="320" alt="Level 1 in its own light">
+<img src="Docs/level-4.png" width="320" alt="Level 4 in its own light">
+<img src="Docs/build-framestats.png" width="240" alt="FrameStats on the HUD of a build">
 </p>
 
-## Settings
+## The lights
 
-| Part | Setting | Value | Why |
+| Level | Mood | Sun · intensity | Ambient | Fog · density | Lamps · range | Lamp mode | Why |
+|---|---|---|---|---|---|---|---|
+| Menu (0) | a room with the lights on | #FFFFFF · 0.60 | #4A5568 | none | — | — | [why] |
+| 1 | [morning] | [#hex] · [1.10] | [#hex] | [#hex] · [0.000] | [1] · [6 m] | [baked] | [why] |
+| 2 | [afternoon] | [#hex] · [0.95] | [#hex] | [#hex] · [0.004] | [2] · [5, 4 m] | [mixed] | [why] |
+| 3 | [night fire] | [#hex] · [0.28] | [#hex] | [#hex] · [0.010] | [1] · [9 m] | [realtime] | [why] |
+| 4 | [ice cavern] | [#hex] · [0.55] | [#hex] | [#hex] · [0.020] | [1] · [7 m] | [baked] | [why] |
+| 5 | [the storm] | [#hex] · [0.50] | [#hex] | [#hex] · [0.030] | [1] · [12 m] | [realtime] | [why] |
+## The door
+
+| | Value | Why |
+|---|---|---|
+| Clips · swing | [Door_Open, Door_Close reversed] · [0.6 s] · [92°] | |
+| The curve | [an ease with a small overshoot: 68.7° at 0.15 s, peak 96.9° at 0.38 s] | |
+| Close delay · range | [1.5 s] · [3 m] | |
+| Blend · exit time | [0.08 s] · [at a clip's end only] | |
+| Animation Events | [Door_Open 0.02 s door-open] · [Door_Close 0.58 s door-shut] | |
+## The pickup
+
+| Spin · bob | Phase across a row | Pooled | Why |
 |---|---|---|---|
-| A | Harmony - base hue | Split-Complementary - `196°`| Separates cool HUD panels from warm amber buttons and crimson hazard/lag cues across varied level geometry. |
-| A | Dark - mid - light | `#121A1D` - `#2ECC71` - `#F0F5F7` | Deep slate panel backing (`#121A1D`) anchors bright emerald health (`#2ECC71`) and crisp off-white text (`#F0F5F7`). |
-| A | Accents | `#F39C12` - `#A3E4D7` | Warm amber (`#F39C12`) highlights interactive buttons; mint (`#A3E4D7`) marks active keyboard selection focus. |
-| A | HUD text (`#F0F5F7`) on HUD panel (`#121A1D`) | `16.1 : 1` | Exceeds WCAG AAA (`>= 4.5:1`) for small timer, coin, heart, and lives readouts. |
-| A | Button label (`#121A1D`) on Action button (`#F39C12`) | `7.8 : 1` | Exceeds WCAG AAA (`>= 4.5:1`) and stays distinct in grayscale. |
-| B | Music - SFX groups, as mixed | `-4.0 dB` - `0.0 dB` | Keeps looping background music slightly underneath combat, pickup, and UI feedback cues. |
-| B | Slider at 1 - 0.5 - 0.0001 | `0.0 dB` - `-6.0 dB` - `-80.0 dB` | Logarithmic conversion (`Mathf.Log10(v) * 20f`) maps linear slider travel to perceptual decibels without `log(0)` errors. |
-| C | Enemy patrol hum (`engineCircular_000`), in `Level01`–`Level05` | `Logarithmic` - Min `2m` - Max `18m` | Models realistic distance falloff and subtle Doppler shift as guards patrol near or away from the player. |
-| C | Goal / hazard beacon (`forceField_000`), in `Level01`–`Level05` | `Linear` - Min `1.5m` - Max `15m` | Provides a predictable spatial audio landmark that cuts off cleanly outside the beacon's `15m` radius. |
-| C | AudioListener | On the player (`ListenerOnPlayer.cs`) | Ensures stereo panning and 3D attenuation match the character's position rather than the orbiting camera. |
-| D | `UnlockedLevel` | `int` - default `1` | Keeps `Level01` playable on a fresh save while locking `Level02`–`Level05` until earned. |
-| D | `BestTime_Level_1` … `BestTime_Level_5` | `float` - default `-1f` (`< 0f` check) | Distinguishes unplayed levels (`Best: --`) from valid clear times (`Best: XX.Xs`) before overwriting records. |
-| D | `MusicVolume` | `float` - default `1` | Restores full normalized music volume (`0 dB`) on first launch before the player adjusts the slider. |
+| [90° a second] · [0.12 m at 1.5 bobs a second] | [bobPhase 0, 1.1, 2.2 … (radians)] | [pooled, 12 prewarmed] | [why] |
+## The frame, in a development build
 
+| Reading | Before | After | Cause |
+|---|---|---|---|
+| Average frame | [ms] | [ms] | |
+| Worst frame | [ms] | [ms] | [what made it] |
+| Batches | [146] | [14] | [batching, shared materials] |
+| GC Allocated In Frame | [B in a gameplay frame] | [0 B] | [the pool] |
 ## Answers
 
-1. **What `Time.timeScale = 0` stops in my game, and what it doesn't:**  
-   Setting `Time.timeScale = 0` freezes `Time.deltaTime`-scaled movement/timers, `FixedUpdate()` Rigidbody physics, and standard `WaitForSeconds` coroutines. It does **not** stop `Update()` input polling (allowing `Esc` to unpause), `Time.unscaledDeltaTime` (used by `LevelLoader` fade transitions), UI `EventSystem` navigation, or `AudioSource` playback—which is why `PauseMenu` explicitly toggles `AudioListener.pause = true`.
-
-2. **What survives a LoadScene in my game, and how:**  
-   `SfxPlayer`, `MusicPlayer`, and `LevelLoader` survive scene loads via `DontDestroyOnLoad(gameObject)` paired with a singleton `Instance` check that destroys duplicates when re-entering scenes that also hold those prefabs. In addition, `GameManager.currentLives` persists across automatic death restarts as a `static` field, and `SaveData` (`UnlockedLevel`, `BestTime_Level_1`–`5`, and `MusicVolume`) persists across sessions on disk via `PlayerPrefs`.
-
-3. **Why every PlayerPrefs read in my game has a default:**  
-   On a first launch or immediately after clicking **Reset Progress**, none of the keys exist in `PlayerPrefs`. Supplying explicit defaults (`1` for `UnlockedLevel`, `-1f` for best times, and `1f` for `MusicVolume`) prevents zero-initialized fallback bugs—such as locking `Level01`, treating `0.0s` as an unbeatable best time, or starting the music slider at `-80 dB` (silent).
-
-4. **An exception a forgotten unsubscribe would throw, and why mine can't:**  
-   A forgotten unsubscribe throws a `MissingReferenceException` (*"The object of type '...' has been destroyed but you are still trying to access it"*) if `Health.Damaged` fires after a level reload or object destruction and attempts to invoke a destroyed listener. Mine cannot throw this exception because every listener (`UIManager`, `HitFeedbackListener`, and `CameraShakeListener`) subscribes with `+=` in `OnEnable()` and symmetrically unsubscribes with `-=` in `OnDisable()`.
-
+1. **Which mode my sun and one lamp use, and what that costs me:** [answer]
+2. **What my Animator Controller's parameter does, and why the swing is not in the script:** [answer]
+3. **What allocated in my Update, and what the fix was:** [answer]
+4. **My worst frame before the fix: what it was, what caused it, what it became:** [answer]
+5. **What I cut, and why (Part D):** [one piece of polish left out on purpose, not one of Parts A–C, and the reason.]
 ## Credits
 
-- **Sound Effects (`Digital Audio`, `Interface Sounds`, `Sci-Fi Sounds`, `Impact Sounds`)** - Kenney - https://kenney.nl/assets - CC0 1.0 (Public Domain)
-- **Basic Platformer music** - Vircon32 (Carra), composed by Sebastian F. (`@fraynvgm`) - https://opengameart.org - CC-BY 4.0
-- **Liberation Sans SDF (TextMeshPro Default Font)** - Unity Technologies / Red Hat - https://unity.com - SIL Open Font License 1.1
+- [Sound or track] · [who made it] · [link] · [licence]
