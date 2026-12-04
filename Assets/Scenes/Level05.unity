@@ -2027,6 +2027,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0d6844cb78cebb641933f127cdd1d97d, type: 3}
+--- !u!114 &202986448 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3779553543144618721, guid: 0d6844cb78cebb641933f127cdd1d97d, type: 3}
+  m_PrefabInstance: {fileID: 202986447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 995d7d19e8164f7409e3c81e639f0f26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
 --- !u!1001 &224409765
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7987,7 +7998,7 @@ Transform:
   m_GameObject: {fileID: 538987644}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -2.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -16314,15 +16325,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 549428263336707005, guid: 5b1649db2b6627745b0fca5239321a7c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.96791
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 549428263336707005, guid: 5b1649db2b6627745b0fca5239321a7c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 549428263336707005, guid: 5b1649db2b6627745b0fca5239321a7c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 31.67654
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 549428263336707005, guid: 5b1649db2b6627745b0fca5239321a7c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -17230,11 +17241,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6924728611207593450, guid: dfbef3dc81c9c844281d00855b939f77, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.8
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 6924728611207593450, guid: dfbef3dc81c9c844281d00855b939f77, type: 3}
       propertyPath: m_LocalScale.z
-      value: 7.3997226
+      value: 7.19972
       objectReference: {fileID: 0}
     - target: {fileID: 6924728611207593450, guid: dfbef3dc81c9c844281d00855b939f77, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17242,11 +17253,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6924728611207593450, guid: dfbef3dc81c9c844281d00855b939f77, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.5000005
+      value: -0.5000004
       objectReference: {fileID: 0}
     - target: {fileID: 6924728611207593450, guid: dfbef3dc81c9c844281d00855b939f77, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 33.499985
+      value: 31.999985
       objectReference: {fileID: 0}
     - target: {fileID: 6924728611207593450, guid: dfbef3dc81c9c844281d00855b939f77, type: 3}
       propertyPath: m_LocalRotation.w
@@ -26596,6 +26607,7 @@ GameObject:
   - component: {fileID: 2038266232}
   - component: {fileID: 2038266234}
   - component: {fileID: 2038266233}
+  - component: {fileID: 2038266235}
   m_Layer: 0
   m_Name: Camera_5
   m_TagString: MainCamera
@@ -26754,6 +26766,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraShakeListener
   shakeDuration: 0.2
   shakeMagnitude: 0.18
+--- !u!114 &2038266235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2038266228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b9bafed0a3fb304ba1840797a553ff8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IntroRevealCamera
+  playerMovementScript: {fileID: 202986448}
+  revealDuration: 2
+  startDistance: 12
+  startPitch: 38
+  startYawOffset: -40
+  endPitch: 18
 --- !u!43 &2047595005
 Mesh:
   m_ObjectHideFlags: 0

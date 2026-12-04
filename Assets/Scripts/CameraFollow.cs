@@ -20,15 +20,22 @@ public class CameraFollow : MonoBehaviour
 
     void Start()
     {
-        Vector3 angles = transform.eulerAngles;
-        x = angles.y;
-        y = angles.x;
+        SyncAnglesFromTransform();
 
         if (!PauseMenu.IsPaused)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
+    }
+
+    public void SyncAnglesFromTransform()
+    {
+        Vector3 angles = transform.eulerAngles;
+        x = angles.y;
+        y = angles.x;
+        if (y > 180f) y -= 360f;
+        y = Mathf.Clamp(y, yMinLimit, yMaxLimit);
     }
 
     void LateUpdate()
