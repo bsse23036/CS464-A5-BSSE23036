@@ -104,3 +104,11 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+
+# Unity Build Output
+/[Bb]uild/
+/[Bb]uilds/
+/*.apk
+/*.aab
+/*.unitypackage
