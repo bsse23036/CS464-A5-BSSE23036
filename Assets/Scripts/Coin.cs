@@ -3,12 +3,13 @@ using UnityEngine;
 public class Coin : MonoBehaviour
 {
     [Header("Rotation Settings")]
-    public float rotateSpeed = 100f;
+    public float rotateSpeed = 120f;
 
-    [Header("Floating / Bobbing Motion")]
+    [Header("Arithmetic Sine-Wave Bobbing")]
     public bool enableBobbing = true;
-    public float bobSpeed = 2f;
-    public float bobHeight = 0.15f;
+    public float bobSpeed = 2.6f;
+    public float bobHeight = 0.22f;
+    public float bobPhase = 0f;
 
     [Header("Audio & Visual Feedback")]
     [SerializeField] private GameObject pickupEffectPrefab;
@@ -16,21 +17,35 @@ public class Coin : MonoBehaviour
     private Vector3 startPosition;
     private bool isCollected = false;
 
-    void Start()
+    private void Awake()
     {
         startPosition = transform.position;
     }
 
-    void Update()
+    private void OnEnable()
     {
-        // Continuous rotation around the Y-axis
+        isCollected = false;
+        startPosition = transform.position;
+    }
+
+    public void ConfigureWave(Vector3 worldPosition, float phaseRadians)
+    {
+        transform.position = worldPosition;
+        startPosition = worldPosition;
+        bobPhase = phaseRadians;
+        isCollected = false;
+    }
+
+    private void Update()
+    {
+        // 1. Continuous rotation around the world Y-axis
         transform.Rotate(Vector3.up, rotateSpeed * Time.deltaTime, Space.World);
 
-        // Gentle floating up-and-down motion
+        // 2. Arithmetic sine wave: y(t) = y0 + A * sin(omega * t + phi)
         if (enableBobbing)
         {
-            float newY = startPosition.y + Mathf.Sin(Time.time * bobSpeed) * bobHeight;
-            transform.position = new Vector3(transform.position.x, newY, transform.position.z);
+            float newY = startPosition.y + Mathf.Sin((Time.time * bobSpeed) + bobPhase) * bobHeight;
+            transform.position = new Vector3(startPosition.x, newY, startPosition.z);
         }
     }
 
@@ -38,27 +53,20 @@ public class Coin : MonoBehaviour
     {
         if (isCollected) return;
 
-        // Check both the collider and its parent in case the Player has child colliders
         if (other.CompareTag("Player") || (other.transform.parent != null && other.transform.parent.CompareTag("Player")))
         {
             isCollected = true;
 
             if (GameManager.Instance != null)
-            {
                 GameManager.Instance.AddCoin();
-            }
 
             if (SfxPlayer.Instance != null)
-            {
                 SfxPlayer.Instance.PlayPickup();
-            }
 
             if (pickupEffectPrefab != null)
-            {
                 Instantiate(pickupEffectPrefab, transform.position, Quaternion.identity);
-            }
 
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
 }
